@@ -1,0 +1,7 @@
+.idea/
+docs/artifacts/feed
+docs/artifacts/flow
+docs/artifacts/templates
+docs/artifacts/public/external
+docs/artifacts/backward/
+docs/artifacts/reports

@@ -1,0 +1,60 @@
+{
+  "contractVersion": "4.0.0",
+  "runs": 10000,
+  "seed": "spec-0001-example",
+  "costs": {
+    "laborRate": { "optimistic": 80, "mostLikely": 100, "pessimistic": 120 },
+    "creditPrice": { "optimistic": 0.005, "mostLikely": 0.01, "pessimistic": 0.02 }
+  },
+  "tasks": [
+    {
+      "id": "T0001",
+      "duration": { "optimistic": 8, "mostLikely": 12, "pessimistic": 20 },
+      "labor": { "optimistic": 8, "mostLikely": 12, "pessimistic": 20 },
+      "credits": { "optimistic": 50, "mostLikely": 100, "pessimistic": 200 },
+      "fractal": {
+        "probability": 0.15,
+        "children": 2,
+        "duration": { "optimistic": 2, "mostLikely": 4, "pessimistic": 8 },
+        "labor": { "optimistic": 2, "mostLikely": 4, "pessimistic": 8 },
+        "credits": { "optimistic": 10, "mostLikely": 30, "pessimistic": 80 }
+      },
+      "loop": {
+        "count": { "optimistic": 0, "mostLikely": 1, "pessimistic": 2 },
+        "interval": 2,
+        "creditsPerLoop": 25
+      }
+    },
+    {
+      "id": "T0002",
+      "dependsOn": ["T0001"],
+      "duration": { "optimistic": 10, "mostLikely": 16, "pessimistic": 28 },
+      "labor": { "optimistic": 10, "mostLikely": 16, "pessimistic": 28 },
+      "credits": { "optimistic": 300, "mostLikely": 600, "pessimistic": 1100 }
+    }
+  ],
+  "risks": [
+    {
+      "id": "R0001",
+      "probability": 0.25,
+      "taskIds": ["T0001", "T0002"],
+      "additive": {
+        "duration": 8
+      }
+    },
+    {
+      "id": "R0002",
+      "probability": 0.2,
+      "taskIds": ["T0002"],
+      "multipliers": { "credits": 1.15 }
+    }
+  ],
+  "correlations": [
+    {
+      "type": "riskOccurrencePair",
+      "riskIds": ["R0001", "R0002"],
+      "rho": 0.6
+    }
+  ]
+}
+

@@ -1,0 +1,14 @@
+{
+  "name": "monte-carlo-simulation",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Dependency-free JSON-driven Monte Carlo simulation CLI.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
+
